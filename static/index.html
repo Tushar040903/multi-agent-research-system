@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Research Intelligence</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Top Navigation / Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain-circuit"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Agentic <span>Research</span></h1>
+                    <p class="subtitle">Autonomous Multi-Agent Intelligence Engine</p>
+                </div>
+            </div>
+
+            <div class="header-badges">
+                <div class="status-badge" id="api-status-badge">
+                    <span class="status-dot"></span>
+                    <span id="api-status-text">Checking System API...</span>
+                </div>
+                <div class="agent-count-badge">
+                    <i class="fa-solid fa-network-wired"></i> 4 Autonomous Agents
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Search & Topic Input Section -->
+            <section class="search-section">
+                <div class="search-card">
+                    <div class="search-header">
+                        <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Explore Any Research Topic</h2>
+                        <p>Our agent cluster will search real-time data, scrape deep content, synthesize a report, and critique its accuracy.</p>
+                    </div>
+
+                    <form id="research-form" class="search-form">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-terminal input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="topic-input" 
+                                placeholder="Enter a topic (e.g., Quantum Computing breakthroughs in 2026, AI Agent Architectures...)" 
+                                required
+                                autocomplete="off"
+                            >
+                            <button type="submit" id="start-btn" class="btn-primary">
+                                <span class="btn-text">Start Research</span>
+                                <i class="fa-solid fa-paper-plane btn-icon"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Predefined Prompt Suggestions -->
+                    <div class="prompt-pills">
+                        <span class="pill-label"><i class="fa-solid fa-bolt"></i> Trending Ideas:</span>
+                        <button type="button" class="prompt-pill" data-topic="DeepSeek R1 Architecture and Multi-Agent Systems">DeepSeek R1 Multi-Agent</button>
+                        <button type="button" class="prompt-pill" data-topic="Solid State Battery breakthroughs 2026">Solid State Battery Tech</button>
+                        <button type="button" class="prompt-pill" data-topic="Quantum Computing applications in Drug Discovery">Quantum Drug Discovery</button>
+                        <button type="button" class="prompt-pill" data-topic="Autonomous AI Agents in Enterprise Software">Enterprise AI Agents</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agent Stepper Progress Grid -->
+            <section class="stepper-section" id="stepper-section">
+                <div class="section-title-bar">
+                    <h3><i class="fa-solid fa-diagram-project"></i> Live Agent Pipeline Execution</h3>
+                    <span class="pipeline-status-text" id="overall-status">Idle — Waiting for topic...</span>
+                </div>
+
+                <div class="agent-grid">
+                    <!-- Agent 1: Search -->
+                    <div class="agent-card" id="agent-card-1">
+                        <div class="agent-card-header">
+                            <div class="agent-avatar search-avatar">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div class="agent-meta">
+                                <h4>1. Search Agent</h4>
+                                <span class="agent-role">Tavily Web Search</span>
+                            </div>
+                            <div class="agent-status-icon" id="agent-icon-1">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                        </div>
+                        <p class="agent-desc" id="agent-desc-1">Finds recent, reliable, and detailed web information.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Agent 2: Reader -->
+                    <div class="agent-card" id="agent-card-2">
+                        <div class="agent-card-header">
+                            <div class="agent-avatar reader-avatar">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <div class="agent-meta">
+                                <h4>2. Reader Agent</h4>
+                                <span class="agent-role">Deep Page Scraper</span>
+                            </div>
+                            <div class="agent-status-icon" id="agent-icon-2">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                        </div>
+                        <p class="agent-desc" id="agent-desc-2">Extracts deep article content from top search URL.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Agent 3: Writer -->
+                    <div class="agent-card" id="agent-card-3">
+                        <div class="agent-card-header">
+                            <div class="agent-avatar writer-avatar">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div class="agent-meta">
+                                <h4>3. Writer Agent</h4>
+                                <span class="agent-role">Report Synthesizer</span>
+                            </div>
+                            <div class="agent-status-icon" id="agent-icon-3">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                        </div>
+                        <p class="agent-desc" id="agent-desc-3">Synthesizes evidence into a structured research report.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Agent 4: Critic -->
+                    <div class="agent-card" id="agent-card-4">
+                        <div class="agent-card-header">
+                            <div class="agent-avatar critic-avatar">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="agent-meta">
+                                <h4>4. Critic Agent</h4>
+                                <span class="agent-role">Strict Quality Reviewer</span>
+                            </div>
+                            <div class="agent-status-icon" id="agent-icon-4">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                        </div>
+                        <p class="agent-desc" id="agent-desc-4">Evaluates report quality, scores, and gives feedback.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progress-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section (Tabs) -->
+            <section class="results-section hidden" id="results-section">
+                <div class="results-header">
+                    <div class="results-title">
+                        <h2><i class="fa-solid fa-file-invoice"></i> Research Output</h2>
+                        <span class="active-topic-tag" id="display-topic-tag">Topic</span>
+                    </div>
+
+                    <div class="results-actions">
+                        <button type="button" class="btn-secondary" id="copy-report-btn">
+                            <i class="fa-regular fa-copy"></i> Copy Report
+                        </button>
+                        <button type="button" class="btn-secondary" id="download-report-btn">
+                            <i class="fa-solid fa-download"></i> Download .md
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs Header -->
+                <div class="tabs-nav">
+                    <button type="button" class="tab-btn active" data-tab="tab-report">
+                        <i class="fa-solid fa-file-lines"></i> Final Report
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-critic">
+                        <i class="fa-solid fa-star-half-stroke"></i> Critic Review
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-search">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search Sources
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-scraped">
+                        <i class="fa-solid fa-code"></i> Scraped Content
+                    </button>
+                </div>
+
+                <!-- Tab Panels -->
+                <div class="tab-content">
+                    <!-- Tab 1: Final Report -->
+                    <div class="tab-panel active" id="tab-report">
+                        <div class="report-container markdown-body" id="report-output">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Generating research report...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Critic Review -->
+                    <div class="tab-panel" id="tab-critic">
+                        <div class="critic-container" id="critic-output">
+                            <div class="empty-state">Waiting for Critic Agent...</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Search Results -->
+                    <div class="tab-panel" id="tab-search">
+                        <div class="search-results-container" id="search-output">
+                            <div class="empty-state">Waiting for Search Agent...</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Scraped Content -->
+                    <div class="tab-panel" id="tab-scraped">
+                        <div class="scraped-container" id="scraped-output">
+                            <div class="empty-state">Waiting for Reader Agent...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent History Section -->
+            <section class="history-section" id="history-section">
+                <div class="section-title-bar">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Research Sessions</h3>
+                    <button type="button" class="btn-text-link" id="clear-history-btn">Clear History</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="no-history">No prior sessions recorded in local session cache.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by <strong>LangChain</strong>, <strong>Mistral AI</strong>, <strong>Tavily Search</strong>, and <strong>FastAPI</strong></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
